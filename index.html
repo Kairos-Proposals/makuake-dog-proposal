@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Makuake LP制作提案 | Kairos</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Noto+Serif+JP:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf7f2;
+  --bg-dark:#f2ece2;
+  --forest:#2c4a35;
+  --forest-mid:#3a5c44;
+  --forest-light:#4e7a5c;
+  --forest-pale:rgba(44,74,53,0.08);
+  --forest-border:rgba(44,74,53,0.2);
+  --gold:#b8892a;
+  --gold-light:#d4a840;
+  --gold-pale:rgba(184,137,42,0.1);
+  --gold-border:rgba(184,137,42,0.25);
+  --cream:#fdfaf5;
+  --warm:#e8ddd0;
+  --orange-warm:#e07830;
+  --makuake:#e8304a;
+  --ink:#2a2018;
+  --gray:#7a6e62;
+  --gray-light:#d8d0c4;
+  --white:#ffffff;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;line-height:1.8;}
+
+/* PROPOSAL BAR */
+.proposal-bar{background:var(--forest);padding:9px 48px;display:flex;align-items:center;gap:12px;font-size:11px;font-weight:500;color:rgba(255,255,255,0.8);letter-spacing:0.1em;}
+.proposal-badge{background:var(--makuake);color:white;font-size:10px;padding:3px 10px;border-radius:2px;font-weight:700;}
+
+/* HEADER */
+header{background:var(--cream);height:64px;display:flex;align-items:center;padding:0 48px;position:sticky;top:0;z-index:100;border-bottom:1px solid var(--forest-border);}
+.logo-area{display:flex;align-items:center;gap:12px;}
+.logo-mark{width:34px;height:34px;background:var(--forest);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;}
+.logo-name{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--forest);letter-spacing:0.1em;font-style:italic;}
+.logo-sub{font-size:9px;color:var(--gray);letter-spacing:0.2em;font-weight:300;}
+.header-nav{margin-left:auto;display:flex;align-items:center;gap:24px;}
+.header-nav a{text-decoration:none;color:var(--gray);font-size:12px;font-weight:300;letter-spacing:0.06em;transition:color 0.2s;}
+.header-nav a:hover{color:var(--forest);}
+.header-cta{background:var(--makuake) !important;color:white !important;padding:8px 18px;border-radius:4px;font-size:12px !important;font-weight:700 !important;}
+
+/* HERO */
+.hero{background:var(--bg);padding:80px 48px 100px;position:relative;overflow:hidden;}
+.hero-texture{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(44,74,53,0.04) 1px,transparent 1px);background-size:28px 28px;}
+.hero-glow{position:absolute;top:-80px;right:-80px;width:500px;height:500px;background:radial-gradient(circle,rgba(44,74,53,0.06),transparent 65%);border-radius:50%;}
+.hero-glow2{position:absolute;bottom:-80px;left:-80px;width:400px;height:400px;background:radial-gradient(circle,rgba(184,137,42,0.06),transparent 65%);border-radius:50%;}
+.hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:2;}
+.hero-text{animation:fadeUp 0.9s ease forwards;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+.hero-eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:20px;}
+.hero-ey-line{width:18px;height:1px;background:var(--gold);}
+.hero-ey-text{font-family:'Cormorant Garamond',serif;font-size:12px;color:var(--gold);letter-spacing:0.2em;font-style:italic;}
+.hero-title-sub{font-family:'Noto Serif JP',serif;font-size:13px;color:var(--gray);letter-spacing:0.22em;margin-bottom:12px;font-weight:300;}
+.hero-title{font-family:'Noto Serif JP',serif;font-size:46px;font-weight:700;color:var(--forest);line-height:1.15;letter-spacing:-0.01em;margin-bottom:12px;}
+.hero-title .gold{color:var(--gold);}
+.hero-subtitle{font-size:15px;color:var(--gray);font-weight:300;margin-bottom:28px;line-height:1.9;}
+.hero-story-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px;}
+.story-tag{background:var(--forest-pale);border:1px solid var(--forest-border);color:var(--forest);font-size:12px;padding:5px 14px;border-radius:20px;font-weight:500;}
+.story-tag.gold{background:var(--gold-pale);border-color:var(--gold-border);color:var(--gold);}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-forest{display:inline-flex;align-items:center;gap:8px;background:var(--forest);color:white;padding:13px 28px;border-radius:4px;font-size:13px;font-weight:700;text-decoration:none;letter-spacing:0.05em;transition:all 0.25s;}
+.btn-forest:hover{background:var(--forest-mid);transform:translateY(-2px);box-shadow:0 8px 20px rgba(44,74,53,0.3);}
+.btn-outline-forest{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--forest-border);color:var(--forest);padding:13px 28px;border-radius:4px;font-size:13px;font-weight:300;text-decoration:none;letter-spacing:0.05em;transition:all 0.25s;}
+.btn-outline-forest:hover{border-color:var(--forest);background:var(--forest-pale);}
+
+/* HERO VISUAL — Makuake風LPモック */
+.hero-visual{animation:fadeUp 0.9s 0.2s ease both;position:relative;}
+.makuake-mock{background:white;border-radius:8px;overflow:hidden;box-shadow:0 24px 60px rgba(44,74,53,0.18),0 0 0 1px rgba(44,74,53,0.06);}
+.mk-bar{background:#f5f0e8;padding:7px 12px;display:flex;align-items:center;gap:5px;}
+.mk-dots{display:flex;gap:4px;}
+.mk-dot{width:8px;height:8px;border-radius:50%;}
+.mk-url{flex:1;margin-left:5px;background:white;border-radius:2px;height:17px;display:flex;align-items:center;padding:0 7px;font-size:9px;color:rgba(0,0,0,0.25);font-family:monospace;border:1px solid #e8e0d4;}
+
+/* Makuakeヘッダー */
+.mk-header{background:white;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #f0e8dc;}
+.mk-logo{font-size:11px;font-weight:900;color:var(--makuake);letter-spacing:0.05em;font-family:'DM Sans',sans-serif;}
+.mk-header-right{display:flex;gap:6px;align-items:center;}
+.mk-support-btn{background:var(--makuake);color:white;font-size:8px;font-weight:700;padding:3px 8px;border-radius:3px;}
+
+/* Makuake LP本体 */
+.mk-hero{height:130px;background:linear-gradient(160deg,var(--forest) 0%,var(--forest-mid) 50%,rgba(78,122,92,0.8) 100%);position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:10px 14px;}
+.mk-hero::before{content:'🐕';position:absolute;right:12px;top:8px;font-size:52px;opacity:0.2;}
+.mk-hero::after{content:'🌿';position:absolute;right:55px;bottom:12px;font-size:20px;opacity:0.15;transform:rotate(-20deg);}
+.mk-hero-label{display:flex;align-items:center;gap:4px;margin-bottom:4px;}
+.mk-hero-label-line{width:10px;height:1px;background:var(--gold-light);}
+.mk-hero-label-text{font-size:7px;color:var(--gold-light);letter-spacing:0.18em;}
+.mk-h1{font-size:14px;color:white;font-weight:700;line-height:1.2;position:relative;z-index:1;}
+.mk-h1 span{color:#ffd080;}
+.mk-support-info{background:var(--makuake);padding:6px 14px;display:flex;justify-content:space-between;align-items:center;}
+.mk-si-label{font-size:8px;color:rgba(255,255,255,0.7);}
+.mk-si-val{font-size:11px;color:white;font-weight:700;}
+.mk-si-pct{font-size:14px;color:white;font-weight:900;}
+
+.mk-story{padding:10px 14px;background:var(--cream);}
+.mk-story-label{display:flex;align-items:center;gap:5px;margin-bottom:6px;}
+.mk-story-line{width:10px;height:1px;background:var(--forest);}
+.mk-story-text{font-size:8px;color:var(--forest);font-weight:700;letter-spacing:0.1em;}
+.mk-story-p{height:4px;background:var(--warm);border-radius:1px;margin-bottom:3px;}
+.mk-story-p.short{width:70%;}
+.mk-story-img{height:48px;background:linear-gradient(135deg,rgba(44,74,53,0.12),rgba(44,74,53,0.06));border-radius:3px;margin:6px 0;display:flex;align-items:center;justify-content:center;font-size:20px;opacity:0.5;}
+
+.mk-worry{padding:8px 14px;background:white;border-top:2px solid var(--forest);}
+.mk-worry-title{font-size:9px;font-weight:700;color:var(--forest);margin-bottom:5px;text-align:center;}
+.mk-worry-items{display:flex;flex-direction:column;gap:3px;}
+.mk-worry-item{background:var(--bg);border-radius:3px;padding:4px 7px;font-size:8px;color:var(--gray);display:flex;align-items:center;gap:4px;}
+
+.mk-solution{padding:8px 14px;background:var(--forest);display:grid;grid-template-columns:repeat(3,1fr);gap:5px;}
+.mk-sol-item{background:rgba(255,255,255,0.08);border-radius:3px;padding:6px;text-align:center;}
+.mk-sol-icon{font-size:12px;margin-bottom:3px;}
+.mk-sol-line{height:3px;background:rgba(255,255,255,0.2);border-radius:1px;margin:0 auto;width:70%;}
+
+.mk-cta-box{background:var(--makuake);padding:10px 14px;text-align:center;}
+.mk-cta-text{font-size:9px;color:white;font-weight:700;margin-bottom:5px;}
+.mk-cta-btn{display:inline-block;background:white;color:var(--makuake);font-size:8px;font-weight:700;padding:4px 12px;border-radius:3px;}
+.mk-cta-sub{font-size:7px;color:rgba(255,255,255,0.7);margin-top:3px;}
+
+.mk-faq{padding:8px 14px;background:var(--bg);}
+.mk-faq-item{padding:5px 0;border-bottom:1px solid var(--gray-light);display:flex;justify-content:space-between;align-items:center;}
+.mk-faq-item:last-child{border-bottom:none;}
+.mk-faq-q{font-size:8px;color:var(--ink);display:flex;gap:4px;}
+.mk-faq-icon{color:var(--forest);font-weight:700;}
+.mk-faq-arr{font-size:9px;color:var(--gray);}
+
+/* 浮遊カード */
+.float-card{position:absolute;background:white;border-radius:8px;padding:10px 14px;box-shadow:0 6px 20px rgba(44,74,53,0.12);border:1px solid var(--forest-border);}
+.float-card-1{bottom:-12px;left:-16px;}
+.float-card-2{top:-12px;right:-12px;}
+.fc-icon{font-size:18px;margin-bottom:3px;}
+.fc-title{font-size:10px;font-weight:700;color:var(--forest);margin-bottom:1px;}
+.fc-sub{font-size:9px;color:var(--gray);font-weight:300;line-height:1.5;}
+
+/* STORY CONCEPT */
+.story-section{padding:100px 48px;background:var(--cream);}
+.container{max-width:1100px;margin:0 auto;}
+.sec-ey{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.sec-ey-line{width:18px;height:1px;background:var(--gold);}
+.sec-ey-text{font-family:'Cormorant Garamond',serif;font-size:11px;color:var(--gold);letter-spacing:0.22em;font-style:italic;}
+.sec-title{font-family:'Noto Serif JP',serif;font-size:34px;color:var(--ink);margin-bottom:8px;font-weight:500;line-height:1.3;}
+.sec-subtitle{font-size:15px;color:var(--gray);margin-bottom:44px;font-weight:300;line-height:1.9;}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.story-text p{font-size:14px;color:var(--gray);line-height:2.2;font-weight:300;margin-bottom:18px;}
+.story-text em{color:var(--forest);font-style:normal;font-weight:500;}
+.story-quote{border-left:2px solid var(--gold);padding:14px 18px;margin:24px 0;background:var(--gold-pale);border-radius:0 8px 8px 0;}
+.story-quote p{font-family:'Noto Serif JP',serif;font-size:14px;color:var(--ink);line-height:1.9;font-weight:400;}
+.story-visual{position:relative;}
+.story-img{height:440px;background:linear-gradient(160deg,var(--bg-dark) 0%,rgba(44,74,53,0.15) 50%,rgba(184,137,42,0.1) 100%);border-radius:4px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.story-img::before{content:'🐕';font-size:100px;opacity:0.12;position:absolute;bottom:-10px;right:-10px;}
+.story-img::after{content:'🌿';font-size:60px;opacity:0.1;position:absolute;top:20px;left:10px;transform:rotate(-20deg);}
+.story-img-icon{font-size:64px;opacity:0.3;position:relative;z-index:1;}
+.story-img-tag{position:absolute;bottom:16px;left:16px;right:16px;background:rgba(255,255,255,0.92);padding:10px 14px;font-size:11px;color:var(--forest);letter-spacing:0.08em;}
+
+/* STRUCTURE */
+.structure-section{padding:100px 48px;background:var(--bg);}
+.structure-inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
+.mk-flow-list{display:flex;flex-direction:column;gap:0;}
+.mk-flow-item{display:flex;gap:16px;position:relative;}
+.mk-flow-item:not(:last-child)::after{content:'';position:absolute;left:19px;top:44px;width:2px;height:calc(100% - 16px);background:var(--gray-light);}
+.mk-flow-dot{width:38px;height:38px;border-radius:50%;background:var(--forest-pale);border:2px solid var(--forest-border);color:var(--forest);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;z-index:1;margin-top:2px;font-family:'DM Sans',sans-serif;}
+.mk-flow-dot.key{background:var(--forest);border-color:var(--forest);color:white;}
+.mk-flow-content{padding-bottom:24px;}
+.mk-flow-title{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:4px;}
+.mk-flow-desc{font-size:12px;color:var(--gray);line-height:1.7;font-weight:300;}
+.mk-flow-tag{display:inline-flex;align-items:center;gap:3px;background:var(--gold-pale);border:1px solid var(--gold-border);color:var(--gold);font-size:9px;font-weight:700;padding:2px 8px;border-radius:10px;margin-top:5px;font-family:'DM Sans',sans-serif;}
+.mk-flow-tag.green{background:var(--forest-pale);border-color:var(--forest-border);color:var(--forest);}
+
+/* LP縦型プレビュー詳細 */
+.lp-preview-detail{background:white;border:1px solid var(--gray-light);border-radius:8px;overflow:hidden;box-shadow:0 8px 32px rgba(44,74,53,0.08);}
+.lpd-bar{background:var(--bg-dark);padding:7px 12px;display:flex;align-items:center;gap:5px;border-bottom:1px solid var(--warm);}
+.lpd-dots{display:flex;gap:3px;}
+.lpd-dot{width:8px;height:8px;border-radius:50%;}
+.lpd-url{flex:1;background:white;border:1px solid var(--warm);border-radius:2px;height:17px;margin-left:5px;display:flex;align-items:center;padding:0 7px;font-size:9px;color:var(--gray);font-family:monospace;}
+
+.lpd-sec{border-bottom:1px solid #f0e8dc;}
+.lpd-fv{background:linear-gradient(160deg,var(--forest),var(--forest-mid));padding:16px;position:relative;overflow:hidden;}
+.lpd-fv::before{content:'🐕';position:absolute;right:10px;top:8px;font-size:40px;opacity:0.2;}
+.lpd-fv-badge{background:var(--makuake);color:white;font-size:7px;font-weight:700;padding:2px 6px;border-radius:2px;margin-bottom:5px;display:inline-block;}
+.lpd-fv-h1{font-size:15px;color:white;font-weight:700;line-height:1.2;margin-bottom:4px;position:relative;z-index:1;}
+.lpd-fv-h1 span{color:#ffd080;}
+.lpd-fv-sub{font-size:8px;color:rgba(255,255,255,0.6);margin-bottom:8px;}
+.lpd-fv-btn{display:inline-block;background:var(--makuake);color:white;font-size:8px;font-weight:700;padding:5px 12px;border-radius:3px;}
+
+.lpd-story{padding:12px 14px;background:var(--cream);}
+.lpd-story-title{font-size:9px;font-weight:700;color:var(--forest);margin-bottom:5px;font-family:'Noto Serif JP',serif;}
+.lpd-story-text{display:flex;flex-direction:column;gap:3px;}
+.lpd-p{height:4px;background:var(--warm);border-radius:1px;}
+.lpd-p.short{width:75%;}
+.lpd-p.med{width:85%;}
+.lpd-story-img{height:44px;background:linear-gradient(135deg,var(--bg-dark),rgba(44,74,53,0.15));border-radius:3px;margin:6px 0;display:flex;align-items:center;justify-content:center;font-size:20px;opacity:0.5;}
+
+.lpd-worry{padding:10px 14px;background:white;border-left:3px solid var(--forest);}
+.lpd-worry-title{font-size:9px;font-weight:700;color:var(--forest);margin-bottom:5px;}
+.lpd-worry-list{display:flex;flex-direction:column;gap:3px;}
+.lpd-worry-item{font-size:8px;color:var(--gray);display:flex;gap:4px;align-items:center;}
+.lpd-worry-icon{font-size:8px;}
+
+.lpd-solution{padding:10px 14px;background:var(--forest);}
+.lpd-sol-title{font-size:9px;font-weight:700;color:rgba(255,255,255,0.85);margin-bottom:6px;text-align:center;}
+.lpd-sol-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;}
+.lpd-sol-item{background:rgba(255,255,255,0.08);border-radius:3px;padding:6px;text-align:center;}
+.lpd-sol-icon{font-size:12px;margin-bottom:3px;}
+.lpd-sol-line{height:3px;background:rgba(255,255,255,0.2);border-radius:1px;margin:0 auto;width:70%;}
+
+.lpd-product{padding:10px 14px;background:var(--bg);}
+.lpd-product-title{font-size:9px;font-weight:700;color:var(--gold);margin-bottom:5px;text-align:center;letter-spacing:0.08em;}
+.lpd-product-img{height:44px;background:linear-gradient(135deg,var(--bg-dark),var(--warm));border-radius:4px;margin-bottom:5px;display:flex;align-items:center;justify-content:center;font-size:20px;opacity:0.5;}
+.lpd-product-lines{display:flex;flex-direction:column;gap:3px;}
+.lpd-product-line{height:4px;background:var(--warm);border-radius:1px;}
+
+.lpd-cta{background:var(--makuake);padding:12px 14px;text-align:center;}
+.lpd-cta-title{font-size:9px;font-weight:700;color:white;margin-bottom:5px;}
+.lpd-cta-btn{display:inline-block;background:white;color:var(--makuake);font-size:8px;font-weight:700;padding:5px 12px;border-radius:3px;}
+.lpd-cta-sub{font-size:7px;color:rgba(255,255,255,0.7);margin-top:3px;}
+
+.lpd-faq{padding:10px 14px;background:white;}
+.lpd-faq-title{font-size:9px;font-weight:700;color:var(--ink);margin-bottom:5px;}
+.lpd-faq-item{padding:5px 0;border-bottom:1px solid var(--gray-light);display:flex;gap:5px;justify-content:space-between;}
+.lpd-faq-item:last-child{border-bottom:none;}
+.lpd-faq-q{font-size:8px;color:var(--gray);display:flex;gap:4px;}
+.lpd-faq-qmark{color:var(--forest);font-weight:700;}
+.lpd-faq-arr{font-size:9px;color:var(--gray);}
+
+/* SCOPE */
+.scope-section{padding:100px 48px;background:var(--forest);}
+.scope-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;}
+.scope-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:28px;}
+.scope-head{display:flex;align-items:center;gap:8px;margin-bottom:16px;}
+.scope-dot{width:5px;height:5px;background:var(--gold);border-radius:50%;}
+.scope-title{font-size:13px;font-weight:500;color:rgba(255,255,255,0.8);letter-spacing:0.05em;}
+.scope-list{list-style:none;}
+.scope-list li{padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:13px;color:rgba(255,255,255,0.5);display:flex;align-items:center;gap:8px;font-weight:300;}
+.scope-list li:last-child{border-bottom:none;}
+.scope-list li::before{content:'✓';color:var(--gold-light);font-weight:700;font-size:11px;}
+.price-card{background:rgba(184,137,42,0.1);border:1px solid rgba(184,137,42,0.25);border-radius:8px;padding:28px;}
+.price-rows{}
+.price-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:13px;}
+.price-row:last-of-type{border-bottom:none;}
+.price-label{color:rgba(255,255,255,0.4);font-weight:300;}
+.price-val{color:rgba(255,255,255,0.85);font-weight:500;font-family:'DM Sans',sans-serif;}
+.price-total{margin-top:16px;background:var(--gold);border-radius:6px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;}
+.price-total-label{font-size:11px;color:rgba(42,32,24,0.8);font-weight:700;letter-spacing:0.06em;}
+.price-total-val{font-family:'DM Sans',sans-serif;font-size:28px;font-weight:700;color:var(--ink);}
+.price-note{font-size:11px;color:rgba(255,255,255,0.25);margin-top:10px;line-height:1.7;}
+.future-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:8px;padding:20px;margin-top:16px;}
+.future-title{font-size:12px;color:rgba(255,255,255,0.5);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.future-items{display:flex;flex-direction:column;gap:6px;}
+.future-item{font-size:12px;color:rgba(255,255,255,0.3);display:flex;align-items:center;gap:6px;}
+.future-item::before{content:'→';color:var(--gold-light);font-size:10px;}
+
+/* PORTFOLIO */
+.portfolio-section{padding:100px 48px;background:var(--bg-dark);}
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.portfolio-card{background:var(--cream);border-radius:8px;overflow:hidden;border:1px solid var(--warm);transition:all 0.2s;}
+.portfolio-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(44,74,53,0.1);}
+.pt-thumb{height:140px;display:flex;align-items:center;justify-content:center;}
+.pt-1{background:linear-gradient(135deg,var(--forest),var(--forest-light));}
+.pt-2{background:linear-gradient(135deg,#c0786a,#d4907a);}
+.pt-3{background:linear-gradient(135deg,#1a5fa8,#2d6ef7);}
+.pt-text{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13px;color:rgba(255,255,255,0.4);letter-spacing:0.08em;}
+.pt-info{padding:14px 16px;}
+.pt-type{font-family:'Cormorant Garamond',serif;font-size:11px;color:var(--gold);font-style:italic;letter-spacing:0.12em;margin-bottom:4px;}
+.pt-title{font-size:13px;font-weight:700;color:var(--ink);}
+
+/* CTA */
+.cta-section{padding:110px 48px;background:var(--bg);text-align:center;position:relative;overflow:hidden;}
+.cta-section::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(44,74,53,0.04) 1px,transparent 1px);background-size:28px 28px;}
+.cta-deco{display:flex;align-items:center;gap:14px;justify-content:center;margin-bottom:32px;}
+.cta-line{width:40px;height:1px;background:var(--gold);}
+.cta-icon{font-size:22px;}
+.cta-inner{position:relative;z-index:1;max-width:560px;margin:0 auto;}
+.cta-title{font-family:'Noto Serif JP',serif;font-size:30px;color:var(--ink);margin-bottom:8px;font-weight:500;line-height:1.4;}
+.cta-title .forest{color:var(--forest);}
+.cta-desc{font-size:14px;color:var(--gray);line-height:2.0;margin-bottom:36px;font-weight:300;}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+
+footer{background:var(--forest);padding:28px 48px;display:flex;justify-content:space-between;align-items:center;}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;color:rgba(255,255,255,0.25);}
+.footer-copy{font-size:11px;color:rgba(255,255,255,0.15);font-weight:300;}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .proposal-bar{padding:8px 16px;font-size:10px;}
+  header{padding:0 20px;}
+  .header-nav a:not(.header-cta){display:none;}
+  .hero{padding:60px 20px 80px;}
+  .hero-inner{grid-template-columns:1fr;gap:40px;}
+  .hero-title{font-size:34px;}
+  .hero-visual .float-card{display:none;}
+  .story-section,.structure-section,.scope-section,.portfolio-section,.cta-section{padding:60px 20px;}
+  .story-grid,.structure-inner,.scope-grid{grid-template-columns:1fr;}
+  .story-img{height:240px;}
+  .portfolio-grid{grid-template-columns:1fr;}
+  footer{flex-direction:column;gap:8px;padding:20px;text-align:center;}
+  .sec-title{font-size:26px;}
+  .cta-title{font-size:24px;}
+}
+@media(max-width:480px){
+  .hero-title{font-size:28px;}
+}
+</style>
+</head>
+<body>
+
+<div class="proposal-bar">
+  <span class="proposal-badge">Makuake</span>
+  Kairos 制作提案書 ── shima.inc様向け ／ 犬用フレッシュフード調理家電 Makuake LP制作
+</div>
+
+<header>
+  <div class="logo-area">
+    <div class="logo-mark">🐕</div>
+    <div>
+      <div class="logo-name">Fresh for Dogs</div>
+      <div class="logo-sub">犬用フレッシュフード調理家電</div>
+    </div>
+  </div>
+  <nav class="header-nav">
+    <a href="#">商品について</a>
+    <a href="#">ストーリー</a>
+    <a href="#">よくある質問</a>
+    <a href="#" class="header-cta">支援する</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-texture"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-eyebrow">
+        <div class="hero-ey-line"></div>
+        <div class="hero-ey-text">Makuake LP Production</div>
+      </div>
+      <div class="hero-title-sub">愛犬への想いを、支援につなぐ</div>
+      <h1 class="hero-title">ストーリーで<br>心を動かす<br><span class="gold">LP</span>へ。</h1>
+      <p class="hero-subtitle">単なる商品説明ではなく「愛犬への想い」「長く元気でいてほしい気持ち」「安心して使える信頼感」をストーリーとして届ける構成でMakuake支援を最大化します。</p>
+      <div class="hero-story-tags">
+        <span class="story-tag">🐕 50代女性・愛犬家ターゲット</span>
+        <span class="story-tag gold">Makuakeテンプレート対応</span>
+        <span class="story-tag">ストーリー型構成</span>
+        <span class="story-tag">修正3回対応</span>
+      </div>
+      <div class="hero-btns">
+        <a href="#" class="btn-forest">制作イメージを見る →</a>
+        <a href="https://kairos-epsilon.github.io/kairos-portfolio/" class="btn-outline-forest">ポートフォリオを見る</a>
+      </div>
+    </div>
+    <div class="hero-visual" style="position:relative;">
+      <div class="makuake-mock">
+        <div class="mk-bar">
+          <div class="mk-dots">
+            <div class="mk-dot" style="background:#ff5f57"></div>
+            <div class="mk-dot" style="background:#febc2e"></div>
+            <div class="mk-dot" style="background:#28c840"></div>
+          </div>
+          <div class="mk-url">makuake.com/project/fresh-for-dogs/</div>
+        </div>
+        <div class="mk-header">
+          <div class="mk-logo">Makuake</div>
+          <div class="mk-header-right">
+            <div class="mk-support-btn">支援する</div>
+          </div>
+        </div>
+        <div class="mk-hero">
+          <div style="position:relative;z-index:1;">
+            <div class="mk-hero-label"><div class="mk-hero-label-line"></div><div class="mk-hero-label-text">Fresh for Dogs</div></div>
+            <div class="mk-h1">愛犬に<span>手作りごはん</span>を。<br>日本初・フレッシュフード調理家電</div>
+          </div>
+        </div>
+        <div class="mk-support-info">
+          <div><div class="mk-si-label">達成率</div><div class="mk-si-pct">247%</div></div>
+          <div><div class="mk-si-label">支援者</div><div class="mk-si-val">312人</div></div>
+          <div><div class="mk-si-label">残り</div><div class="mk-si-val">18日</div></div>
+        </div>
+        <div class="mk-story">
+          <div class="mk-story-label"><div class="mk-story-line"></div><div class="mk-story-text">Story</div></div>
+          <div class="mk-story-p"></div>
+          <div class="mk-story-p short"></div>
+          <div class="mk-story-p"></div>
+          <div class="mk-story-img">🐕</div>
+          <div class="mk-story-p"></div>
+          <div class="mk-story-p short"></div>
+        </div>
+        <div class="mk-worry">
+          <div class="mk-worry-title">愛犬の栄養、こんな不安はありませんか？</div>
+          <div class="mk-worry-items">
+            <div class="mk-worry-item"><span>😰</span>ドライフードだけで栄養は足りてる？</div>
+            <div class="mk-worry-item"><span>🤔</span>シニアになってから食欲が落ちた…</div>
+            <div class="mk-worry-item"><span>💭</span>手作りごはんは難しそうで踏み出せない</div>
+          </div>
+        </div>
+        <div class="mk-solution">
+          <div class="mk-sol-item"><div class="mk-sol-icon">🥗</div><div class="mk-sol-line"></div></div>
+          <div class="mk-sol-item"><div class="mk-sol-icon">⏱️</div><div class="mk-sol-line"></div></div>
+          <div class="mk-sol-item"><div class="mk-sol-icon">✅</div><div class="mk-sol-line"></div></div>
+        </div>
+        <div class="mk-cta-box">
+          <div class="mk-cta-text">愛犬の健康な毎日を、一緒に始めませんか</div>
+          <div class="mk-cta-btn">今すぐ支援する →</div>
+          <div class="mk-cta-sub">早期支援割引あり・数量限定</div>
+        </div>
+        <div class="mk-faq">
+          <div class="mk-faq-item"><div class="mk-faq-q"><span class="mk-faq-icon">Q</span>どんな犬種に対応していますか？</div><div class="mk-faq-arr">+</div></div>
+          <div class="mk-faq-item"><div class="mk-faq-q"><span class="mk-faq-icon">Q</span>調理時間はどのくらいですか？</div><div class="mk-faq-arr">+</div></div>
+        </div>
+      </div>
+      <div class="float-card float-card-1">
+        <div class="fc-icon">📊</div>
+        <div class="fc-title">Makuakeテンプレート対応</div>
+        <div class="fc-sub">ストーリー型構成で<br>支援を最大化する設計</div>
+      </div>
+      <div class="float-card float-card-2">
+        <div class="fc-icon">🔄</div>
+        <div class="fc-title">修正3回対応</div>
+        <div class="fc-sub">仮デザイン2週間<br>完成納品4週間</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY CONCEPT -->
+<section class="story-section">
+  <div class="container">
+    <div class="story-grid">
+      <div class="story-text">
+        <div class="sec-ey"><div class="sec-ey-line"></div><div class="sec-ey-text">Story Concept</div></div>
+        <div class="sec-title">商品の魅力より、<br>「想い」を伝える。</div>
+        <p class="sec-subtitle">Makuakeで支援を集めるLPに必要なのは、スペック説明ではなくストーリーです。</p>
+        <div class="story-quote">
+          <p>「愛犬への想い」「長く元気でいてほしい気持ち」「安心して使える信頼感」</p>
+        </div>
+        <p>この3つをストーリーとして届けることで、<em>50代女性・愛犬家の共感</em>を引き出し、「この商品を応援したい」という支援意欲につなげます。</p>
+        <p>ターゲット分析資料・LP構成案をご提供いただけるとのことで、<em>素材・テキストを最大限に活かした</em>高品質なMakuake LPに仕上げます。</p>
+      </div>
+      <div class="story-visual">
+        <div class="story-img">
+          <div class="story-img-icon">🐕</div>
+        </div>
+        <div class="story-img-tag">Kairos デザインイメージ — ウォームグリーン×ベージュ×ゴールド</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRUCTURE -->
+<section class="structure-section">
+  <div class="container">
+    <div class="sec-ey"><div class="sec-ey-line"></div><div class="sec-ey-text">LP Structure</div></div>
+    <div class="sec-title">Makuakeストーリー型LP構成</div>
+    <p class="sec-subtitle" style="margin-bottom:40px">Makuakeテンプレートに沿いながら、支援につながる訴求構成をご提案</p>
+    <div class="structure-inner">
+      <div class="mk-flow-list">
+        <div class="mk-flow-item">
+          <div class="mk-flow-dot key">01</div>
+          <div class="mk-flow-content">
+            <div class="mk-flow-title">ファーストビュー（FV）</div>
+            <p class="mk-flow-desc">商品の世界観・ターゲットの共感を最初の3秒で掴む。愛犬と飼い主の温かい写真＋キャッチコピー。</p>
+            <div class="mk-flow-tag green">最重要セクション</div>
+          </div>
+        </div>
+        <div class="mk-flow-item">
+          <div class="mk-flow-dot">02</div>
+          <div class="mk-flow-content">
+            <div class="mk-flow-title">プロジェクトのストーリー</div>
+            <p class="mk-flow-desc">「なぜこの商品を作ったか」「愛犬への想い」「日本初カテゴリーへの挑戦」を物語として届ける。</p>
+          </div>
+        </div>
+        <div class="mk-flow-item">
+          <div class="mk-flow-dot">03</div>
+          <div class="mk-flow-content">
+            <div class="mk-flow-title">ターゲットの悩み・共感</div>
+            <p class="mk-flow-desc">シニア小型犬の飼い主が感じる栄養への不安・手作りの難しさに寄り添い、共感を獲得。</p>
+            <div class="mk-flow-tag">50代女性に刺さる</div>
+          </div>
+        </div>
+        <div class="mk-flow-item">
+          <div class="mk-flow-dot">04</div>
+          <div class="mk-flow-content">
+            <div class="mk-flow-title">商品の特徴・使い方</div>
+            <p class="mk-flow-desc">既存素材（写真・動画）を活かした商品紹介。「簡単に使える」「安心・安全」を視覚的に訴求。</p>
+          </div>
+        </div>
+        <div class="mk-flow-item">
+          <div class="mk-flow-dot key">05</div>
+          <div class="mk-flow-content">
+            <div class="mk-flow-title">支援プラン・CTA</div>
+            <p class="mk-flow-desc">早期支援割引・リターン内容を明確に。「今すぐ支援する」への導線を最大化。</p>
+            <div class="mk-flow-tag green">CV直結</div>
+          </div>
+        </div>
+        <div class="mk-flow-item">
+          <div class="mk-flow-dot">06</div>
+          <div class="mk-flow-content">
+            <div class="mk-flow-title">よくある質問（FAQ）</div>
+            <p class="mk-flow-desc">購入前の不安を解消し、支援への最後の一押しに。</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="lp-preview-detail">
+          <div class="lpd-bar">
+            <div class="lpd-dots">
+              <div class="lpd-dot" style="background:#ff5f57"></div>
+              <div class="lpd-dot" style="background:#febc2e"></div>
+              <div class="lpd-dot" style="background:#28c840"></div>
+            </div>
+            <div class="lpd-url">makuake.com/project/fresh-for-dogs/</div>
+          </div>
+          <div class="lpd-sec lpd-fv">
+            <div class="lpd-fv-badge">日本初・犬用フレッシュフード調理家電</div>
+            <div class="lpd-fv-h1">愛犬に<span>手作りごはん</span>を。<br>毎日の食事で、長生きを。</div>
+            <div class="lpd-fv-sub">Makuake先行販売・早期支援割引あり</div>
+            <div class="lpd-fv-btn">今すぐ支援する →</div>
+          </div>
+          <div class="lpd-sec lpd-story">
+            <div class="lpd-story-title">🐕 プロジェクトのストーリー</div>
+            <div class="lpd-story-text">
+              <div class="lpd-p"></div>
+              <div class="lpd-p short"></div>
+              <div class="lpd-p med"></div>
+            </div>
+            <div class="lpd-story-img">🐕</div>
+            <div class="lpd-story-text">
+              <div class="lpd-p med"></div>
+              <div class="lpd-p short"></div>
+            </div>
+          </div>
+          <div class="lpd-sec lpd-worry">
+            <div class="lpd-worry-title">こんなお悩みはありませんか？</div>
+            <div class="lpd-worry-list">
+              <div class="lpd-worry-item"><span class="lpd-worry-icon">😰</span>ドライフードだけで栄養は足りてる？</div>
+              <div class="lpd-worry-item"><span class="lpd-worry-icon">🤔</span>シニアになってから食欲が落ちた…</div>
+              <div class="lpd-worry-item"><span class="lpd-worry-icon">💭</span>手作りは難しそうで踏み出せない</div>
+            </div>
+          </div>
+          <div class="lpd-sec lpd-solution">
+            <div class="lpd-sol-title">✅ Fresh for Dogsが解決します</div>
+            <div class="lpd-sol-grid">
+              <div class="lpd-sol-item"><div class="lpd-sol-icon">🥗</div><div class="lpd-sol-line"></div></div>
+              <div class="lpd-sol-item"><div class="lpd-sol-icon">⏱️</div><div class="lpd-sol-line"></div></div>
+              <div class="lpd-sol-item"><div class="lpd-sol-icon">✅</div><div class="lpd-sol-line"></div></div>
+            </div>
+          </div>
+          <div class="lpd-sec lpd-product">
+            <div class="lpd-product-title">PRODUCT DETAIL</div>
+            <div class="lpd-product-img">🍲</div>
+            <div class="lpd-product-lines">
+              <div class="lpd-product-line"></div>
+              <div class="lpd-product-line" style="width:80%"></div>
+            </div>
+          </div>
+          <div class="lpd-sec lpd-cta">
+            <div class="lpd-cta-title">愛犬の健康な毎日を、一緒に始めませんか</div>
+            <div class="lpd-cta-btn">今すぐ支援する →</div>
+            <div class="lpd-cta-sub">早期支援割引・数量限定</div>
+          </div>
+          <div class="lpd-faq">
+            <div class="lpd-faq-title">よくある質問</div>
+            <div class="lpd-faq-item"><div class="lpd-faq-q"><span class="lpd-faq-qmark">Q</span>どんな犬種に対応してますか？</div><div class="lpd-faq-arr">+</div></div>
+            <div class="lpd-faq-item"><div class="lpd-faq-q"><span class="lpd-faq-qmark">Q</span>調理時間はどのくらい？</div><div class="lpd-faq-arr">+</div></div>
+            <div class="lpd-faq-item"><div class="lpd-faq-q"><span class="lpd-faq-qmark">Q</span>小型犬にも使えますか？</div><div class="lpd-faq-arr">+</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCOPE -->
+<section class="scope-section">
+  <div class="container">
+    <div class="sec-ey" style="margin-bottom:12px;"><div class="sec-ey-line" style="background:rgba(184,137,42,0.5)"></div><div class="sec-ey-text">Scope & Estimate</div></div>
+    <div class="sec-title" style="color:white;margin-bottom:8px">対応範囲と見積もり</div>
+    <p class="sec-subtitle" style="color:rgba(255,255,255,0.3);margin-bottom:40px">Makuakeテンプレートに沿った縦長LP一式</p>
+    <div class="scope-grid">
+      <div class="scope-card">
+        <div class="scope-head"><span class="scope-dot"></span><span class="scope-title">対応スコープ</span></div>
+        <ul class="scope-list">
+          <li>ターゲット資料をもとにした構成案提案</li>
+          <li>Makuakeテンプレートに沿ったLP設計</li>
+          <li>縦長LP（1ページ）デザイン制作</li>
+          <li>既存写真・動画素材の編集・活用</li>
+          <li>テキスト構成の修正提案</li>
+          <li>PC・スマホ両対応（レスポンシブ）</li>
+          <li>修正対応（3回まで）</li>
+          <li>Makuake掲載用ファイル納品</li>
+        </ul>
+      </div>
+      <div>
+        <div class="price-card">
+          <div class="scope-head"><span class="scope-dot"></span><span class="scope-title">お見積もり</span></div>
+          <div class="price-rows">
+            <div class="price-row"><span class="price-label">構成案作成・ターゲット分析</span><span class="price-val">10,000円</span></div>
+            <div class="price-row"><span class="price-label">LPデザイン制作</span><span class="price-val">45,000円</span></div>
+            <div class="price-row"><span class="price-label">素材編集・レスポンシブ対応</span><span class="price-val">15,000円</span></div>
+            <div class="price-row"><span class="price-label">修正対応（3回）</span><span class="price-val">込み</span></div>
+          </div>
+          <div class="price-total">
+            <span class="price-total-label">合計（税別）</span>
+            <span class="price-total-val">70,000円</span>
+          </div>
+          <p class="price-note">※ 仮デザイン：契約後2週間 / 完成：契約後4週間<br>※ Makuake公開6月中旬のスケジュールに対応可能です</p>
+        </div>
+        <div class="future-card">
+          <div class="future-title">🚀 継続的なご支援も可能です</div>
+          <div class="future-items">
+            <div class="future-item">Makuake公開後のShopify LP制作</div>
+            <div class="future-item">広告クリエイティブ（バナー・動画）制作</div>
+            <div class="future-item">ECサイト運用・更新サポート</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio-section">
+  <div class="container">
+    <div class="sec-ey"><div class="sec-ey-line"></div><div class="sec-ey-text">Portfolio</div></div>
+    <div class="sec-title">関連制作実績</div>
+    <p class="sec-subtitle" style="margin-bottom:40px">LP・EC・女性向けデザイン実績</p>
+    <div class="portfolio-grid">
+      <div class="portfolio-card">
+        <div class="pt-thumb pt-1"><div class="pt-text">KAIROS PORTFOLIO</div></div>
+        <div class="pt-info"><div class="pt-type">LP / コーポレートサイト</div><div class="pt-title">kairos-epsilon.github.io/kairos-portfolio/</div></div>
+      </div>
+      <div class="portfolio-card">
+        <div class="pt-thumb pt-2"><div class="pt-text">BEAUTY LP</div></div>
+        <div class="pt-info"><div class="pt-type">女性向け・美容サロン系LP</div><div class="pt-title">kairos-epsilon.github.io/beauty-lp/</div></div>
+      </div>
+      <div class="portfolio-card">
+        <div class="pt-thumb pt-3"><div class="pt-text">WRITEFUL ACADEMY</div></div>
+        <div class="pt-info"><div class="pt-type">HP / 実装系</div><div class="pt-title">writeful.academy</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-deco">
+    <div class="cta-line"></div>
+    <div class="cta-icon">🐕</div>
+    <div class="cta-line"></div>
+  </div>
+  <div class="cta-inner">
+    <div class="cta-title">愛犬への想いを、<br><span class="forest">支援</span>につなぐLPへ。</div>
+    <p class="cta-desc">素材・テキスト・ターゲット資料をご共有いただければ、すぐに着手できます。Makuake公開後のShopify LP・広告制作も継続してご支援できます。</p>
+    <div class="cta-btns">
+      <a href="#" class="btn-forest">Kairosに相談する →</a>
+      <a href="https://kairos-epsilon.github.io/kairos-portfolio/" class="btn-outline-forest">ポートフォリオを見る</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Kairos</div>
+  <div class="footer-copy">Webディレクター：渋谷俊久 ／ この提案書はshima.inc様専用の制作モックアップです</div>
+</footer>
+
+</body>
+</html>
